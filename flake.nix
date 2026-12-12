@@ -22,6 +22,8 @@
         package = cargoToml.package;
         cliProgram = cliConfig.cli.program_name;
         commonRustArgs = {
+          # Build the locked AWS-LC sources; no system AWS-LC is supplied.
+          dontCargoUseSystemLibs = true;
           version = package.version;
           src = lib.cleanSource ./.;
 
