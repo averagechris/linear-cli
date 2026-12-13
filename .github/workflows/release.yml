@@ -22,7 +22,7 @@ jobs:
       tag: ${{ steps.tag.outputs.tag }}
       mode: ${{ steps.tag.outputs.mode }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -59,17 +59,17 @@ jobs:
     if: needs.validate.outputs.mode == 'tag-push'
     permissions:
       contents: read
-    uses: averagechris/fleet/.github/workflows/release.yml@ab828532afb4cd8fcf2835051d21b4c55b65609d
+    uses: averagechris/fleet/.github/workflows/release.yml@fd9495913d763251b3c35f195a48473ce184f484
     with:
       tag: ${{ needs.validate.outputs.tag }}
-      platforms: '[{"name":"aarch64-darwin","runner":"macos-14"},{"name":"x86_64-linux","runner":"ubuntu-24.04"}]'
+      platforms: '[{"name":"aarch64-darwin","runner":"macos-26"},{"name":"x86_64-linux","runner":"ubuntu-24.04"}]'
 
   artifacts-manual-main:
     needs: validate
     if: needs.validate.outputs.mode == 'manual-main'
     permissions:
       contents: read
-    uses: averagechris/fleet/.github/workflows/release.yml@ab828532afb4cd8fcf2835051d21b4c55b65609d
+    uses: averagechris/fleet/.github/workflows/release.yml@fd9495913d763251b3c35f195a48473ce184f484
     with:
       tag: ${{ needs.validate.outputs.tag }}
-      platforms: '[{"name":"aarch64-darwin","runner":"macos-14"},{"name":"x86_64-linux","runner":"ubuntu-24.04"}]'
+      platforms: '[{"name":"aarch64-darwin","runner":"macos-26"},{"name":"x86_64-linux","runner":"ubuntu-24.04"}]'
