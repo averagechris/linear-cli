@@ -35,7 +35,7 @@
             pkg-config
           ];
 
-          buildInputs = lib.optionals pkgs.stdenv.isLinux (with pkgs; [
+          buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isLinux (with pkgs; [
             openssl
           ]);
         };
@@ -153,7 +153,7 @@
           versionFile = "Cargo.toml";
           lockPackages = ["linear-cli"];
           releaseValidationApps = ["ci-skills-render"];
-          ciExtraInputs = lib.optionals pkgs.stdenv.isLinux [
+          ciExtraInputs = lib.optionals pkgs.stdenv.hostPlatform.isLinux [
             (pkgs.writeShellApplication {
               name = "pkg-config";
               text = ''
@@ -224,7 +224,7 @@
             jujutsu
             less
           ]
-          ++ lib.optionals stdenv.isLinux [xdg-utils];
+          ++ lib.optionals stdenv.hostPlatform.isLinux [xdg-utils];
         linear-bundled = pkgs.symlinkJoin {
           name = "${cliProgram}-bundled-${package.version}";
           paths = [linear];
