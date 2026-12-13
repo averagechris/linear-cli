@@ -13,7 +13,7 @@ Credentials are stored in the OS keyring only.
 
 Future release downloads, checksums, and notes: [GitHub Releases](https://github.com/averagechris/linear-cli/releases).
 
-Project documentation: [GitHub Pages](https://averagechris.github.io/linear-cli/). Historical releases remain available from the [former SourceHut Pages site](https://averagechris.srht.site/linear-cli/).
+Project documentation: [GitHub Pages](https://averagechris.github.io/linear-cli/).
 
 ```bash
 # Homebrew tap package (replace with your tap)

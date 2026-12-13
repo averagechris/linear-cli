@@ -1,12 +1,12 @@
 ---
 name: upstream-merge-review
-description: Evaluate new upstream GitHub changes before merging them into the SourceHut fork. Use when syncing this fork with upstream.
+description: Evaluate new upstream GitHub changes before merging them into this fork. Use when syncing this fork with upstream.
 allowed-tools: Bash, Read, Grep
 ---
 
 # Upstream Merge Review Workflow
 
-This repository treats GitHub as `upstream` and SourceHut as `origin`.
+Use `nesszer/linear-cli` as `upstream` and `averagechris/linear-cli` as `origin`.
 
 ## 1. Refresh upstream refs
 
