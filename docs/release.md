@@ -22,7 +22,7 @@ This prepares the version and changelog, runs fmt, clippy, tests, and `ci-skills
 
 ## 3. Check the artifact run
 
-The annotated tag push calls Fleet at `e31a02573d79dfeb2496fec6c21cf74a0ece4d79` for `aarch64-darwin` and `x86_64-linux`. The caller and reusable workflow have read-only repository permission.
+The annotated tag push calls the Fleet revision pinned in [the release workflow](../.github/workflows/release.yml) for `aarch64-darwin` on `macos-26` and `x86_64-linux` on `ubuntu-24.04`. The caller and reusable workflow have read-only repository permission.
 
 If the tag-push run must be recovered, dispatch `Build release artifacts (manual publication required)` from `main` and supply the existing annotated tag. The validation job rejects dispatches from any other branch and tags that are not ancestors of the selected `main` commit.
 
