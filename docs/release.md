@@ -1,6 +1,6 @@
 # Manual GitHub release
 
-Fleet prepares and validates release refs locally. GitHub Actions only rebuilds the two public artifacts from a trusted annotated tag. A person verifies the bytes and publishes the GitHub Release. There is no PR workflow, automatic publisher, release secret, or Pages dispatch in this repository.
+Fleet prepares and validates release refs locally. A read-only PR workflow builds the package and runs tests. The release workflow rebuilds the two public artifacts from a trusted annotated tag. A person verifies the bytes and publishes the GitHub Release. There is no automatic publisher, release secret, or Pages dispatch in this repository.
 
 ## 1. Check the release
 
